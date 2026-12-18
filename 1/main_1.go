@@ -1,9 +1,9 @@
 package main
 
-import(
+import (
+	"crypto/sha256"
 	"fmt"
 	"strconv"
-	"crypto/sha256"
 )
 
 const salt = "go-2024"
@@ -14,7 +14,7 @@ func main() {
 	var numDecimal int = 32           // Десятичная система
 	var numOctal int = 040            // Восьмеричная система
 	var numHexadecimal int = 0x20     // Шестнадцатиричная система
-	var decimal int = 0b100000 		  // Двоичная система
+	var decimal int = 0b100000        // Двоичная система
 	var pi float64 = 3.14             // Тип float64
 	var name string = "Golang"        // Тип string
 	var isActive bool = true          // Тип bool
@@ -41,7 +41,7 @@ func main() {
 	row += name
 	row += strconv.FormatBool(isActive)
 	row += strconv.FormatComplex(complex128(complexNum), 'f', -1, 64)
-	
+
 	saltedRow := addSaltInMiddle(row)
 	result := hashSHA256(saltedRow)
 

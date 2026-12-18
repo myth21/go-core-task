@@ -1,24 +1,24 @@
 package main
 
-import(
+import (
 	"fmt"
 	"testing"
 )
 
 func TestAddSaltInMiddle(t *testing.T) {
-	tests := []struct{
-		name string
-		input string
+	tests := []struct {
+		name     string
+		input    string
 		expected string
 	}{
 		{
-			name: "even length",
-			input: "abcd",
+			name:     "even length",
+			input:    "abcd",
 			expected: "ab" + salt + "cd",
 		},
 		{
-			name: "even length",
-			input: "abcd",
+			name:     "even length",
+			input:    "abcd",
 			expected: "ab" + salt + "cd",
 		},
 		{
@@ -51,11 +51,11 @@ func TestAddSaltInMiddle(t *testing.T) {
 }
 
 func TestHashSHA256(t *testing.T) {
-	tests := []struct{
-		name string
-		input string
+	tests := []struct {
+		name     string
+		input    string
 		expected string
-	} {
+	}{
 		{
 			name:     "even length",
 			input:    "abcd",
