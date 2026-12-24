@@ -12,11 +12,12 @@ func main() {
 }
 
 func difference(slice1 []string, slice2 []string) []string {
-
-	set := make(map[string]bool)
+	
+	// Это позволяет избежать лишних выделений памяти при росте карты.
+	set := make(map[string]struct{}, len(slice2))
 
 	for _, v := range slice2 {
-		set[v] = true
+		set[v] = struct{}{}
 	}
 
 	result := []string{}

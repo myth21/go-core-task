@@ -1,5 +1,7 @@
 package main
 
+import "maps"
+
 type StringIntMap struct {
 	data map[string]int
 }
@@ -18,10 +20,7 @@ func (m *StringIntMap) Remove(key string) {
 
 func (m *StringIntMap) Copy() map[string]int {
 	mapCopy := make(map[string]int, len(m.data))
-
-	for i, v := range m.data {
-		mapCopy[i] = v
-	}
+	maps.Copy(mapCopy, m.data)
 
 	return mapCopy
 }

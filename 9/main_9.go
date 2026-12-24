@@ -3,6 +3,7 @@ package main
 import (
 	"fmt"
 	"time"
+	"math"
 )
 
 func main() {
@@ -42,6 +43,6 @@ func pipeline(ch <-chan uint8) <-chan float64 {
 
 func handleNumberUint8(n uint8) float64 {
 	number := float64(n)
-	number = number * number * number
+	number = math.Pow(float64(n), 3)
 	return number
 }
